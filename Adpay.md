@@ -14,3 +14,51 @@ Response
     {'event_id2':pay_amount2},
 ]
 </pre>
+
+2. **event_add** - notify about event
+
+Request
+<pre>
+    [
+    {
+        "event_id": 1029,
+        "banner_id": "24309404525f4125a16d255c49681129",
+        "keywords": {
+            "tid": "ca2581794c8b30890d18a33b89984959",
+            "screen_width": 1920,
+            "screen_height": 1080,
+            "inframe": "no",
+            "host": "website.priv",
+            "path": "website.priv\/",
+            "context_lorem ipsum": 1,
+            "context_lipsum": 1,
+            "context_lorem": 1,
+            "context_ipsum": 1,
+            "context_text": 1,
+            "context_generate": 1,
+            "context_generator": 1,
+            "context_facts": 1,
+            "context_information": 1,
+            "context_what": 1,
+            "locale": "pl",
+            "browser_name": "chrome",
+            "browser_version": "60.0",
+            "platform_name": "win",
+            "platform_version": "10",
+            "device_type": "desktop",
+            "geo_continent_code": "EU",
+            "geo_country_code": "DE",
+            "geo_country_code3": "DEU",
+            "geo_country_name": "Germany",
+            "geo_region": "05",
+            "geo_city": "Frankfurt Am Main",
+            "geo_postal_code": "60314",
+            "geo_latitude": 50.11370086669922,
+            "geo_longitude": 8.711899757385254
+        },
+        "paid_amount": 0,
+        "user_id": "ca2581794c8b30890d18a33b89984959",
+        "publisher_id": "asdasd"
+    }
+]
+</pre>
