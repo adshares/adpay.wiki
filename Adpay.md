@@ -82,3 +82,48 @@ Response
 </pre>
 
 4. **campaign_update** - create or update campaign
+
+Request
+<pre>
+[
+    {
+        "campaign_id": "adshares2.priv\/662223a0ca9a45e69d2012a874bfd260",
+        "advertiser_id": "adshares2.priv\/1",
+        "time_start": 1506337992,
+        "time_end": 1508929992,
+        "filters": {
+            "require": [
+                {
+                    "keyword": "platform_name",
+                    "filter": {
+                        "type": "=",
+                        "args": "linux"
+                    }
+                }
+            ],
+            "exclude": []
+        },
+        "banners": [
+            {
+                "banner_id": "d9cb085e668b48eebf3a5a0e90a3af65",
+                "keywords": {
+                    "banner_size": "250x250",
+                    "type": "image"
+                }
+            },
+            {
+                "banner_id": "fc19fe00bf8e47a1a6e36e08a59aacfe",
+                "keywords": {
+                    "banner_size": "468x60",
+                    "type": "image"
+                }
+            }
+        ]
+    },
+]
+</pre>
+
+Response
+<pre>
+{'result':True}
+</pre>
