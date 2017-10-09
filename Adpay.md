@@ -65,3 +65,18 @@ Response
 <pre>
 {'result':True}
 </pre>
+
+3. **campaign_delete** - usuwanie kampani
+
+Request
+<pre>
+[
+    camapaign_id1, 
+    camapaign_id2
+]
+</pre>
+
+Response
+<pre>
+{'result':True}
+</pre>
