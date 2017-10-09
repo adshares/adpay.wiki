@@ -1,5 +1,5 @@
 
-1. **get_payemnts** - zapytanie o płatności
+1. **get_payemnts** - get events payments from specific hour
 
 Request
 <pre>
@@ -66,7 +66,7 @@ Response
 {'result':True}
 </pre>
 
-3. **campaign_delete** - usuwanie kampani
+3. **campaign_delete** - delete campaigns
 
 Request
 <pre>
@@ -80,3 +80,5 @@ Response
 <pre>
 {'result':True}
 </pre>
+
+4. **campaign_update** - create or update campaign
