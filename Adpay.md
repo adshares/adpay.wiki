@@ -62,3 +62,6 @@ Request
     }
 ]
 </pre>
+
+Response
+{'result':True}
