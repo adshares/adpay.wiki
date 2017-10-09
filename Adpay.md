@@ -3,9 +3,7 @@
 
 Request
 <pre>
-{
-    'timestamp':timestamp
-}
+{ 'timestamp':timestamp }
 </pre>
 Response
 <pre>
@@ -64,4 +62,6 @@ Request
 </pre>
 
 Response
+<pre>
 {'result':True}
+</pre>
