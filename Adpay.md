@@ -1,5 +1,5 @@
 
-1. Zapytanie o płatności get_payemnts
+1. Zapytanie o płatności **get_payemnts**
 
 Request
 <pre>
