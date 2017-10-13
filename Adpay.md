@@ -7,10 +7,12 @@ Request
 </pre>
 Response
 <pre>
-[
-    {'event_id1':pay_amount1},
-    {'event_id2':pay_amount2},
-]
+{
+    'payments':[
+        {'event_id':event_id1, 'amount':pay_amount1},
+        {'event_id':event_id2, 'amount':pay_amount2},
+     ]
+}
 </pre>
 
 2. **event_add** - notify about event
