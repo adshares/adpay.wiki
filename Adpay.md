@@ -15,7 +15,7 @@ Response
 }
 </pre>
 
-2. **event_add** - notify about event
+2. **add_event** - notify about event
 
 Request
 <pre>
