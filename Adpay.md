@@ -1,5 +1,46 @@
+ADPAY
+1) Kampania powinna zawierac informację jakie sa maksymalne kwoty za
+    - klikniecie (cpc - cost per click) danego baneru
+    - wyswietlenie (cpv - cost per view) danego baneru
+    - budget - godzinny budzet danej kampani
 
-1. **get_payemnts** - get events payments from specific hour
+2) Kazdy event, ktory przychodzi zawiera informacje
+    - user_id - id uzytkownika
+    - max kwota platnosci za konwersje (nie jest brana pod uwage kwota za click oraz wyswietlenie)
+    - our_keywords - keywordy dostarczane przez adserver
+    - their_keywords - keywordy dostarczane przez zewnętrzne serwery
+
+3) Fitrowanie eventow:
+   - tylko eventy z niepustym user_id sa brane pod uwage podczas kalkulacji
+   - tylko eventy, ktore przechodza przez filtry kampani na our_keywords
+
+4) Określenie jakości użytkownika (per kampania)
+   a) Tworzymy table user_value z polami (user_id, max_score, user_credibility)
+    user_id - id użytkownika, który klinął
+
+    max_score - max([max_per_click, max_per_view, max_per_conversion]) ustawione dla kampani
+        określa jaką maksymalną płatność w kampanii użytkownik może otrzymać
+        w związku z eventami, które wykonał
+
+    user_credibility - wiarygodność użytkonwika zwrcana z ad_usera
+   b) Tabela jest zapełniana po wykoaniu płatności
+
+5) Liczenie płatności za event
+    - Ustalenie budzetu dla uzytkownika
+        a) Każdemu użytkonikowi przypisujemy wagę płatności.
+            - Znaleźć pięciu najbardzie podobnych użytkowników do danego użytkownika
+            [poprzez odpytanie serwera ADUSER]
+            - Waga płatności to średnia arytmetyczna z iloczynu max_score*user_credibility
+            z pięciu najbardzie podobnych użytkowników
+        b) Określenie budżetu dla użytkownika
+            Do każdego z 50% użytkowników z najlepszymi wagami do płatności przypisujemy
+            część budżetu kampani, który jest wprostproporcjonalny do wagi płatności danego użytkownika
+        c) Określenie płatności za event
+            Każdy event użytkownika jest opłacony będzie wyłącnzie z budżetu użytkownika.
+            Płatność za event będzie wprostproporcjonalna do ilości danego eventu oraz
+            max kwoty płatności za dany event.
+
+6. **get_payemnts** - get events payments from specific hour
 
 Request
 <pre>
@@ -15,7 +56,7 @@ Response
 }
 </pre>
 
-2. **add_events** - notify about event
+7. **add_events** - notify about event
 
 Request
 <pre>
@@ -68,7 +109,7 @@ Response
 {'result':True}
 </pre>
 
-3. **campaign_delete** - delete campaigns
+8. **campaign_delete** - delete campaigns
 
 Request
 <pre>
@@ -83,7 +124,7 @@ Response
 {'result':True}
 </pre>
 
-4. **campaign_update** - create or update campaign
+9. **campaign_update** - create or update campaign
 
 Request
 <pre>
