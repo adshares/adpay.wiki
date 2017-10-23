@@ -26,11 +26,7 @@ ADPAY
   - Tabela jest zapełniana po wykoaniu płatności
 
 5) Liczenie płatności za event
-    - Okreśelenie wagi płątności dla użytkownika
-            - Znaleźć pięciu najbardzie podobnych użytkowników do danego użytkownika
-            [poprzez odpytanie serwera ADUSER]
-            - Waga płatności to średnia arytmetyczna z iloczynu max_score*user_credibility
-            z pięciu najbardzie podobnych użytkowników
+    - Okreśelenie wagi płątności dla użytkownika - Waga płatności to średnia arytmetyczna z iloczynu   max_score*user_credibility z pięciu najbardzie podobnych użytkowników (podobieństwo zwraca ADUSER)
     - Określenie budżetu dla użytkownika - Do każdego z 50% użytkowników z najlepszymi wagami do płatności przypisujemy
             część budżetu kampani, który jest wprostproporcjonalny do wagi płatności danego użytkownika
     - Określenie płatności za event - Każdy event użytkownika jest opłacony będzie wyłącnzie z budżetu użytkownika.
