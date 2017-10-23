@@ -10,7 +10,7 @@ ADPAY
     - our_keywords - keywordy dostarczane przez adserver
     - their_keywords - keywordy dostarczane przez zewnętrzne serwery
 
-3) Fitrowanie eventow:
+3) Filtrowanie eventow:
    - tylko eventy z niepustym user_id sa brane pod uwage podczas kalkulacji
    - tylko eventy, ktore przechodza przez filtry kampani na our_keywords
 
