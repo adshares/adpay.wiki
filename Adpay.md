@@ -26,8 +26,7 @@ ADPAY
   - Tabela jest zapełniana po wykoaniu płatności
 
 5) Liczenie płatności za event
-    - Ustalenie budzetu dla uzytkownika
-        - Każdemu użytkonikowi przypisujemy wagę płatności.
+    - Okreśelenie wagi płątności dla użytkownika
             - Znaleźć pięciu najbardzie podobnych użytkowników do danego użytkownika
             [poprzez odpytanie serwera ADUSER]
             - Waga płatności to średnia arytmetyczna z iloczynu max_score*user_credibility
