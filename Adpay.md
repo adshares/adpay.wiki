@@ -31,13 +31,11 @@ ADPAY
             [poprzez odpytanie serwera ADUSER]
             - Waga płatności to średnia arytmetyczna z iloczynu max_score*user_credibility
             z pięciu najbardzie podobnych użytkowników
-    - Określenie budżetu dla użytkownika
-            Do każdego z 50% użytkowników z najlepszymi wagami do płatności przypisujemy
+    - Określenie budżetu dla użytkownika - Do każdego z 50% użytkowników z najlepszymi wagami do płatności przypisujemy
             część budżetu kampani, który jest wprostproporcjonalny do wagi płatności danego użytkownika
     - Określenie płatności za event
             Każdy event użytkownika jest opłacony będzie wyłącnzie z budżetu użytkownika.
-            Płatność za event będzie wprostproporcjonalna do ilości danego eventu oraz
-            max kwoty płatności za dany event.
+            Płatność za event będzie wprostproporcjonalna do ilości danego eventu oraz max kwoty płatności za dany event.
 
 6. **get_payemnts** - get events payments from specific hour
 
