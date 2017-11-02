@@ -43,23 +43,24 @@ ADPAY
        Płatność za event będzie wprostproporcjonalna do ilości danego eventu oraz max kwoty płatności za dany event.
 
 6. Podobienstwa uzytkownikow
-    Tabele per uzytkownik
+
+     Tabele per uzytkownik
     - Dla każdego keywordu trzymana jest tabela zawierająca informację o globalnej czestotliwosci
         wyswietlen keywordy
-        - Co 100 wyswietlen uzytkownika przeliczana jest jego baza czestotliwosci keywordow w nastepujacy sposob
-            - przeliczana jest nowa czestotliwosc i updatowana jest wartosc czestotliosc z deckajem 1%
-            - jesli wartosc czestotliwosci jest mniejsza niz 0.5*1%, dany keyword jest usuwany z bazy keywordow z czestotliwosciaim
-            - zerowana jest tabela z wyswietleniami
+    - Co 100 wyswietlen uzytkownika przeliczana jest jego baza czestotliwosci keywordow w nastepujacy sposob
+        - przeliczana jest nowa czestotliwosc i updatowana jest wartosc czestotliosc z deckajem 1%
+        - jesli wartosc czestotliwosci jest mniejsza niz 0.5*1%, dany keyword jest usuwany z bazy keywordow z czestotliwosciaim
+        - zerowana jest tabela z wyswietleniami
     
     Tabele globalne
     - Dla kazdego keywordu trzymana jest tabela zawierajaca informacje o globalnej ilosci
         wyswietlen w przeciagu godziny
-         - Raz na godzine przeliczana jest baza globalnych keywordow w nastepujacy sposob
+    - Raz na godzine przeliczana jest baza globalnych keywordow w nastepujacy sposob
              - przeliczana jest nowa czestotliwosc i updetowana jest wartosc z deckeyem 0.1%
              - zerowana jest tabela z wyswietleniami
              - jesli wartosc jest mniejsza niz 0.5*0.1% - dany keyword jest usuwany z bazy globalnych keywordow
 
-    Wyliczanie profilu keywordow dla uzytkownika
+     Wyliczanie profilu keywordow dla uzytkownika
     - Profile sa liczone periodycznie przed policzniem platnosci
     - Liczymy globalna czestotliwosc wystepowania kluczy w evencie
     - Do profilu uzytkownika brane sa tylko te keywordy, ktore maja globalna czestotliwosc < 10%
@@ -67,7 +68,7 @@ ADPAY
         score = [czestotliwosc keywordu u uzytkownika]/(0.01 + czestotliwosc globalna keywordu)
     - Do profilu uzytkownika brane jest 20 keywordow posiadajacych najwyzszy score
 
-    Porownywanie uzytkownikow
+###     Porownywanie uzytkownikow
     - Wartosc podobiensta to suma wystepujacych tych samych keywordow w profilach uzytkownikow podzielona przez 20
 
 7. **get_payemnts** - get events payments from specific hour
