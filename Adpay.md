@@ -46,11 +46,26 @@ ADPAY
     Tabele per uzytkownik
 
     Tabele globalne
+    - Dla każdego keywordu trzymana jest tabela zawierająca informację o globalnej czestotliwosci
+        wyswietlen keywordy
+    - Dla kazdego keywordu trzymana jest tabela zawierajaca informacje o globalnej ilosci
+        wyswietlen w przeciagu godziny
+    - Raz na godzine przeliczana jest baza globalnych keywordow
+         - przeliczana jest nowa czestotliwosc i updetowana jest wartosc z deckeyem 0.1%
+         - zerowana jest tabela z wyswietleniami
+         - jesli wartosc jest mniejsza niz 0.5*0.1% - dany keyword jest usuwany z bazy globalnych keywordow
 
     Wyliczanie profilu keywordow dla uzytkownika
+    - Profile sa liczone periodycznie przed policzniem platnosci
+    - Liczymy globalna czestotliwosc wystepowania kluczy w evencie
+    - Do profilu uzytkownika brane sa tylko te keywordy, ktore maja globalna czestotliwosc < 10%
+    - Dla kazdego wyfilltrowanego keywordu liczony jest score keywordu wedlug wzoru
+        score = [czestotliwosc keywordu u uzytkownika]/(0.01 + czestotliwosc globalna keywordu)
+    - Do profilu uzytkownika brane jest 20 keywordow posiadajacych najwyzszy score
 
     Porownywanie uzytkownikow
     - Wartosc podobiensta to suma wystepujacych tych samych keywordow w profilach uzytkownikow podzielona przez 20
+
 7. **get_payemnts** - get events payments from specific hour
 
 Request
