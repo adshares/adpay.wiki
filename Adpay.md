@@ -1,32 +1,42 @@
 ADPAY
 1) Kampania powinna zawierac informację jakie sa maksymalne kwoty za
-    - klikniecie (cpc - cost per click) danego baneru
-    - wyswietlenie (cpv - cost per view) danego baneru
+    - campaign_id - id kampani
+    - time_start - czas rozpoczecia kampani
+    - time_end - czas zakoncznie kampani
+    - filters - campaign filters
+    - max_cpc - klikniecie (cpc - cost per click) danego baneru
+    - max_cpv - wyswietlenie (cpv - cost per view) danego baneru
     - budget - godzinny budzet danej kampani
 
 2) Kazdy event, ktory przychodzi zawiera informacje
+    - event_id - id eventu
+    - event_type - typ eventu (klikniecie - 1, wyswietlenie - 2 lub konwersja - 3)
     - user_id - id uzytkownika
-    - max kwota platnosci za konwersje (nie jest brana pod uwage kwota za click oraz wyswietlenie)
+    - paid_amount (max platnosc za konwersje, nie jest brana pod uwage kwota za click oraz wyswietlenie)
     - our_keywords - keywordy dostarczane przez adserver
     - their_keywords - keywordy dostarczane przez zewnętrzne serwery
+    - banner_id - id banneru
+    - timestamp - timestamp zdarzenia
+    - human_score - definiuje czy user jest botem (wartos=0) lub czlowiekiem (wartosc = 1)
 
 3) Filtrowanie eventow:
    - tylko eventy z niepustym user_id sa brane pod uwage podczas kalkulacji
    - tylko eventy, ktore przechodza przez filtry kampani na our_keywords
 
 4) Określenie jakości użytkownika (per kampania)
-  - Tworzymy table user_value z polami (user_id, max_score, user_credibility)
+  - Tworzymy table user_value z polami (user_id, max_score, max_user_human_score)
     user_id - id użytkownika, który klinął
+    
+    max_user_human_score - maksymalny human_score dla danego uzytkownika w okreslonym czasie kampani
 
     max_score - max([max_per_click, max_per_view, max_per_conversion]) ustawione dla kampani
         określa jaką maksymalną płatność w kampanii użytkownik może otrzymać
         w związku z eventami, które wykonał
 
-    user_credibility - wiarygodność użytkonwika zwrcana z ad_usera
   - Tabela jest zapełniana po wykoaniu płatności
 
 5) Liczenie płatności za event
-    - Okreśelenie wagi płątności dla użytkownika - Waga płatności to średnia arytmetyczna z iloczynu   max_score*user_credibility z pięciu najbardzie podobnych użytkowników (podobieństwo zwraca ADUSER)
+    - Okreśelenie wagi płątności dla użytkownika - Waga płatności to średnia arytmetyczna z iloczynu   max_score*max_user_human_score z pięciu najbardzie podobnych użytkowników (podobieństwo zwraca ADUSER)
     - Określenie budżetu dla użytkownika - Do każdego z 50% użytkowników z najlepszymi wagami do płatności przypisujemy
             część budżetu kampani, który jest wprostproporcjonalny do wagi płatności danego użytkownika
     - Określenie płatności za event - Każdy event użytkownika jest opłacony będzie wyłącnzie z budżetu użytkownika.
