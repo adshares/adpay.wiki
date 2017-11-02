@@ -50,7 +50,7 @@ ADPAY
     Wyliczanie profilu keywordow dla uzytkownika
 
     Porownywanie uzytkownikow
-    Wartosc podobiensta przyjmujemy sume wystepujacych tych samych keywordow w profilach uzytkownikow podzielona przez 20
+        Wartosc podobiensta to suma wystepujacych tych samych keywordow w profilach uzytkownikow podzielona przez 20
 7. **get_payemnts** - get events payments from specific hour
 
 Request
