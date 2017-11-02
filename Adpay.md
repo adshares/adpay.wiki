@@ -48,12 +48,13 @@ ADPAY
     Tabele globalne
     - Dla każdego keywordu trzymana jest tabela zawierająca informację o globalnej czestotliwosci
         wyswietlen keywordy
+
     - Dla kazdego keywordu trzymana jest tabela zawierajaca informacje o globalnej ilosci
         wyswietlen w przeciagu godziny
-         - Raz na godzine przeliczana jest baza globalnych keywordow
-         - przeliczana jest nowa czestotliwosc i updetowana jest wartosc z deckeyem 0.1%
-         - zerowana jest tabela z wyswietleniami
-         - jesli wartosc jest mniejsza niz 0.5*0.1% - dany keyword jest usuwany z bazy globalnych keywordow
+         - Raz na godzine przeliczana jest baza globalnych keywordow w nastepujacy sposob
+             - przeliczana jest nowa czestotliwosc i updetowana jest wartosc z deckeyem 0.1%
+             - zerowana jest tabela z wyswietleniami
+             - jesli wartosc jest mniejsza niz 0.5*0.1% - dany keyword jest usuwany z bazy globalnych keywordow
 
     Wyliczanie profilu keywordow dla uzytkownika
     - Profile sa liczone periodycznie przed policzniem platnosci
