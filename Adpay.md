@@ -48,25 +48,24 @@ ADPAY
     - Dla kazdego uzytkownika trzymana jest infromacja keywordow z czestotliwoscia wystapien
     - Co wyswietlenie uzytkownika przeliczana jest jego baza czestotliwosci keywordow w nastepujacy sposob
         - updatowana jest wartosc czestotliosc z deckayem 1%
-        - jesli wartosc czestotliwosci jest mniejsza niz 0.5*1%, dany keyword jest usuwany z bazy keywordow z czestotliwosciami
+        - jesli wartosc czestotliwosci jest mniejsza niz 0.1%, dany keyword jest usuwany z bazy keywordow z czestotliwosciami
     
     Tabele globalne
     - Dla kazdego keywordu trzymana jest infrmacj o globalnej ilosci wyswietlen w danym okresie czasu i częstotliwości dla danego keywordu
     - Co 1000 wyswietlen przeliczana jest baza globalnych czestotliwosci w nastepujacy sposob
-        - updetowana jest wartosc czestotliwosci z deckeyem (1% na godzinę liniowo)
+        - updetowana jest wartosc czestotliwosci z deckeyem 1%
         - zerowana jest informacja o wyswietleniach
-        - jesli wartosc jest mniejsza niz 0.5*0.1% - dany keyword jest usuwany z bazy globalnych keywordow
+        - jesli wartosc jest mniejsza niz 0.001% - dany keyword jest usuwany z bazy globalnych keywordow
 
      Wyliczanie profilu keywordow dla uzytkownika
     - Profile sa liczone periodycznie przed policzniem platnosci
-    - Liczymy globalna czestotliwosc wystepowania kluczy w evencie
     - Do profilu uzytkownika brane sa tylko te keywordy, ktore maja globalna czestotliwosc < 10%
     - Dla kazdego wyfilltrowanego keywordu liczony jest score keywordu wedlug wzoru
-        score = [czestotliwosc keywordu u uzytkownika]/(0.01 + czestotliwosc globalna keywordu)
-    - Do profilu uzytkownika brane jest 20 keywordow posiadajacych najwyzszy score
+        score = [czestotliwosc keywordu uzytkownika]/(0.01 + czestotliwosc globalna keywordu)
+    - Do profilu uzytkownika brane jest 50 keywordow posiadajacych najwyzszy wyliczony score
 
-###     Porownywanie uzytkownikow
-    - Wartosc podobiensta to suma wystepujacych tych samych keywordow w profilach uzytkownikow podzielona przez 20
+     Porownywanie uzytkownikow
+    - Wartosc podobiensta to ilość wystepujacych tych samych keywordow w profilach uzytkownikow podzielona przez 50
 
 7. **get_payemnts** - get events payments from specific hour
 
