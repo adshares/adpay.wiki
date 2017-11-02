@@ -45,20 +45,17 @@ ADPAY
 6. Podobienstwa uzytkownikow
 
      Tabele per uzytkownik
-    - Dla każdego keywordu trzymana jest tabela zawierająca informację o globalnej czestotliwosci
-        wyswietlen keywordy
-    - Co 100 wyswietlen uzytkownika przeliczana jest jego baza czestotliwosci keywordow w nastepujacy sposob
-        - przeliczana jest nowa czestotliwosc i updatowana jest wartosc czestotliosc z deckajem 1%
-        - jesli wartosc czestotliwosci jest mniejsza niz 0.5*1%, dany keyword jest usuwany z bazy keywordow z czestotliwosciaim
-        - zerowana jest tabela z wyswietleniami
+    - Dla kazdego uzytkownika trzymana jest infromacja keywordow z czestotliwoscia wystapien
+    - Co wyswietlenie uzytkownika przeliczana jest jego baza czestotliwosci keywordow w nastepujacy sposob
+        - updatowana jest wartosc czestotliosc z deckayem 1%
+        - jesli wartosc czestotliwosci jest mniejsza niz 0.5*1%, dany keyword jest usuwany z bazy keywordow z czestotliwosciami
     
     Tabele globalne
-    - Dla kazdego keywordu trzymana jest tabela zawierajaca informacje o globalnej ilosci
-        wyswietlen w przeciagu godziny
-    - Raz na godzine przeliczana jest baza globalnych keywordow w nastepujacy sposob
-             - przeliczana jest nowa czestotliwosc i updetowana jest wartosc z deckeyem 0.1%
-             - zerowana jest tabela z wyswietleniami
-             - jesli wartosc jest mniejsza niz 0.5*0.1% - dany keyword jest usuwany z bazy globalnych keywordow
+    - Dla kazdego keywordu trzymana jest infrmacj o globalnej ilosci wyswietlen w danym okresie czasu i częstotliwości dla danego keywordu
+    - Co 1000 wyswietlen przeliczana jest baza globalnych czestotliwosci w nastepujacy sposob
+        - updetowana jest wartosc czestotliwosci z deckeyem (1% na godzinę liniowo)
+        - zerowana jest informacja o wyswietleniach
+        - jesli wartosc jest mniejsza niz 0.5*0.1% - dany keyword jest usuwany z bazy globalnych keywordow
 
      Wyliczanie profilu keywordow dla uzytkownika
     - Profile sa liczone periodycznie przed policzniem platnosci
