@@ -48,6 +48,10 @@ ADPAY
     Tabele globalne
     - Dla każdego keywordu trzymana jest tabela zawierająca informację o globalnej czestotliwosci
         wyswietlen keywordy
+        - Co 100 wyswietlen uzytkownika przeliczana jest jego baza czestotliwosci keywordow w nastepujacy sposob
+            - przeliczana jest nowa czestotliwosc i updatowana jest wartosc czestotliosc z deckajem 1%
+            - jesli wartosc czestotliwosci jest mniejsza niz 0.5*1%, dany keyword jest usuwany z bazy keywordow z czestotliwosciaim
+            - zerowana jest tabela z wyswietleniami
 
     - Dla kazdego keywordu trzymana jest tabela zawierajaca informacje o globalnej ilosci
         wyswietlen w przeciagu godziny
