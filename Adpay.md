@@ -36,13 +36,22 @@ ADPAY
   - Tabela jest zapełniana po wykoaniu płatności
 
 5) Liczenie płatności za event
-    - Okreśelenie wagi płątności dla użytkownika - Waga płatności to średnia arytmetyczna z iloczynu   max_score*max_user_human_score z pięciu najbardzie podobnych użytkowników (podobieństwo zwraca ADUSER)
+    - Okreśelenie wagi płątności dla użytkownika - Waga płatności to średnia arytmetyczna z iloczynu   max_score*max_user_human_score z pięciu najbardzie podobnych użytkowników [liczenie podobienstwa uzytkownikow opisane jest w punkcie 6]
     - Określenie budżetu dla użytkownika - Do każdego z 50% użytkowników z najlepszymi wagami do płatności przypisujemy
             część budżetu kampani, który jest wprostproporcjonalny do wagi płatności danego użytkownika
     - Określenie płatności za event - Każdy event użytkownika jest opłacony będzie wyłącnzie z budżetu użytkownika.
        Płatność za event będzie wprostproporcjonalna do ilości danego eventu oraz max kwoty płatności za dany event.
 
-6. **get_payemnts** - get events payments from specific hour
+6. Podobienstwa uzytkownikow
+    Tabele per uzytkownik
+
+    Tabele globalne
+
+    Wyliczanie profilu keywordow dla uzytkownika
+
+    Porownywanie uzytkownikow
+
+7. **get_payemnts** - get events payments from specific hour
 
 Request
 <pre>
@@ -58,7 +67,7 @@ Response
 }
 </pre>
 
-7. **add_events** - notify about event
+8. **add_events** - notify about event
 
 Request
 <pre>
@@ -111,7 +120,7 @@ Response
 {'result':True}
 </pre>
 
-8. **campaign_delete** - delete campaigns
+9. **campaign_delete** - delete campaigns
 
 Request
 <pre>
@@ -126,7 +135,7 @@ Response
 {'result':True}
 </pre>
 
-9. **campaign_update** - create or update campaign
+10. **campaign_update** - create or update campaign
 
 Request
 <pre>
