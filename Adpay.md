@@ -12,10 +12,11 @@ ADPAY
     - event_id - id eventu
     - event_type - typ eventu (klikniecie - 1, wyswietlenie - 2 lub konwersja - 3)
     - user_id - id uzytkownika
-    - paid_amount (max platnosc za konwersje, nie jest brana pod uwage kwota za click oraz wyswietlenie)
+    - event_value (max platnosc za konwersje, nie jest brana pod uwage kwota za click oraz wyswietlenie)
     - our_keywords - keywordy dostarczane przez adserver
     - their_keywords - keywordy dostarczane przez zewnętrzne serwery
     - banner_id - id banneru
+    - advertiser_id - id reklamodawcy, do którego należy banner
     - timestamp - timestamp zdarzenia
     - human_score - definiuje czy user jest botem (wartos=0) lub czlowiekiem (wartosc = 1)
 
