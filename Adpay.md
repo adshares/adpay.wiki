@@ -5,7 +5,7 @@ ADPAY
     - time_end - czas zakoncznie kampani
     - filters - campaign filters
     - max_cpc - klikniecie (cpc - cost per click) danego baneru
-    - max_cpv - wyswietlenie (cpv - cost per view) danego baneru
+    - max_cpm - wyswietlenie (cpm - cost per 1000 views) danego baneru
     - budget - godzinny budzet danej kampani
 
 2) Kazdy event, ktory przychodzi zawiera informacje
